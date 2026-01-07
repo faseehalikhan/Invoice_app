@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Invoice</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script>
+        function addItemRow() {
+            const table = document.getElementById('items_table');
+            const row = table.insertRow();
+            row.innerHTML = `
+                <td><input type="text" name="item_name" required></td>
+                <td><input type="number" name="quantity" value="1" min="1" required></td>
+                <td><input type="number" step="0.01" name="price" value="0" min="0" required></td>
+            `;
+        }
+    </script>
+</head>
+<body>
+    <div class="form">
+        <h2>Create Invoice</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <label>Sender Name:</label>
+            <input type="text" name="sender" required><br><br>
+
+            <label>Client Name:</label>
+            <input type="text" name="client" required><br><br>
+
+            <label>Invoice Date:</label>
+            <input type="date" name="date" required><br><br>
+
+            <label>Logo:</label>
+            <input type="file" name="logo"><br><br>
+
+            <h3>Items</h3>
+            <table id="items_table">
+                <tr>
+                    <th>Item Name</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                </tr>
+                <tr>
+                    <td><input type="text" name="item_name" required></td>
+                    <td><input type="number" name="quantity" value="1" min="1" required></td>
+                    <td><input type="number" step="0.01" name="price" value="0" min="0" required></td>
+                </tr>
+            </table>
+            <button type="button" onclick="addItemRow()">Add Item</button><br><br>
+
+            <input type="submit" value="Generate Invoice">
+        </form>
+    </div>
+</body>
+</html>

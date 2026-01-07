@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice {{ invoice.invoice_number }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="invoice-box">
+        <h2>Invoice: {{ invoice.invoice_number }}</h2>
+        <p><strong>Sender:</strong> {{ invoice.sender_name }}</p>
+        <p><strong>Client:</strong> {{ invoice.client_name }}</p>
+        <p><strong>Date:</strong> {{ invoice.invoice_date.strftime('%Y-%m-%d') }}</p>
+        {% if invoice.logo %}
+            <img class="logo" src="{{ url_for('static', filename='logos/' + invoice.logo) }}">
+        {% endif %}
+
+        <h3>Items</h3>
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
+            {% for item in invoice.items %}
+            <tr>
+                <td>{{ item.item_name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ "%.2f"|format(item.price) }}</td>
+                <td>{{ "%.2f"|format(item.price*item.quantity) }}</td>
+            </tr>
+            {% endfor %}
+            <tr class="total-row">
+                <td colspan="3">Grand Total</td>
+                <td>{{ "%.2f"|format(total) }}</td>
+            </tr>
+        </table>
+
+        <button onclick="window.print()">Print / Save as PDF</button>
+    </div>
+</body>
+</html>
